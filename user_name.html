@@ -1,0 +1,58 @@
+{% extends "homepage.html"%}
+
+<title>{% block title %} USER Name {% endblock %}</title>
+
+{% block content %}
+
+<style>
+    .input{
+        width: 450px;
+        height: 60px;
+        margin-top: 180px;
+        margin-left: 250px;
+        border: 3px solid whitesmoke;
+        border-radius: 10px;
+    }
+    .input:hover{
+        box-shadow: 0px 13px 30px whitesmoke;
+    }
+    .submit{
+        width: 100px;
+        height: 50px;
+        margin-left: 430px;
+        background: black;
+        color: whitesmoke;
+    }
+    .submit:hover{
+        box-shadow: 0px 10px 20px purple;
+    }
+    .cl{
+        margin: 20px;
+        margin-left: 150px;
+        padding-top: 10px;
+        width: 700px;
+        height: 100px;
+        text-align: center;
+        background: linear-gradient(45deg, darkblue, purple, rgb(255, 0, 255), lightblue);
+        background-size: 400% 400%;
+        animation: cll 6s ease infinite;
+        border-radius: 35px;
+    }
+
+    @keyframes cll{
+        0%{ background-position: 0% 50%; }
+        50%{ background-position: 100% 50%; }
+        100%{ background-position: 0% 50%; }
+    }
+</style>
+
+<div class="cl">
+    <h1>Feed Your Name</h1>
+</div>
+
+<form method="POST" action="/to_mode">
+    <input class="input" name="name" placeholder="ENTER YOUR NAME!" required><br>
+    <br><input class="submit" type="submit">
+</form>
+
+{% endblock %}

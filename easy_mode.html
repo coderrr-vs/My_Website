@@ -1,0 +1,237 @@
+{% extends "homepage.html"%}
+
+<title>{% block title %} EASY MODE {% endblock %}</title>
+
+{% block content%} 
+
+<style>
+    body{
+        background-image: url("{{ url_for('static', filename='background.jpg') }}");
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        padding: 0px;
+        margin: 0px;
+        animation: ani 0s ease;
+    }
+    @keyframes ani{
+        0%{opacity: 0;}
+        100%{opacity: 100%;}
+    }
+    .div_easy{
+        background: linear-gradient(45deg,rgb(206, 206, 206),orange,rgb(255, 206, 214),rgb(255, 116, 139),rgb(177, 0, 177));
+        background-size: 400% 400%;
+        width: 500px;
+        height: 80px;
+        padding: 6px;
+        margin-left: 250px;
+        margin-top: 20px;
+        text-align: center;
+        border-radius: 20px;
+        letter-spacing: 4px;
+        text-shadow: 0px 1px 10px black;
+        animation: easy_div 10s ease infinite;
+        position: relative;
+    }
+    .div_easy::after{
+        content: "";
+        margin-left: -264px;
+        margin-top: -90px;
+        height: 105%;
+        width: 102%;
+        background: purple;
+        z-index: -1;
+        position: absolute;
+        filter: blur(10px) opacity(1);
+    }
+    @keyframes easy_div{
+        0%{ background-position: 0% 50%; }
+        50%{ background-position: 100% 50%; }
+        100%{ background-position: 0% 50%; }
+    }
+    .pla{
+        position: relative;
+        background: whitesmoke;
+        width: 250px;
+        height: 50px;
+        border-radius: 10px;
+        text-align: center;
+        letter-spacing: 1px;
+        margin-top: 55px;
+        margin-left: 55px;
+        animation: com_play 3s ease infinite;
+    }
+    .pla::after{
+        content: "";
+        position: absolute;
+        background: white;
+        height: 106%;
+        width: 106%;
+        z-index: -1;
+        margin-top: -58px;
+        margin-left: -130px;
+        filter: blur(30px) opacity(1);
+    }
+    .comm{
+        position: relative;
+        background: whitesmoke;
+        width: 250px;
+        height: 50px;
+        border-radius: 10px;
+        text-align: center;
+        letter-spacing: 1px;
+        margin-top: -75px;
+        margin-left: 700px;
+        animation: com_play 5s ease infinite;
+    }
+    .comm::after{
+        content: "";
+        position: absolute;
+        background: white;
+        height: 106%;
+        width: 106%;
+        z-index: -1;
+        margin-top: -58px;
+        margin-left: -130px;
+        filter: blur(30px) opacity(1);
+    }
+    @keyframes com_play{
+        0%{background: whitesmoke;}
+        50%{background: rgb(228, 228, 228);}
+        100%{background: whitesmoke;}
+        
+    }
+    .option_img{
+        height: 350px;
+        width: 200px;
+        margin-left: 80px;
+        margin-top: -30px;
+        background-color: rgba(255, 255, 255, 0.08);
+        text-align: center;
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        position: relative;
+    }
+    .option_img::before{
+        content: "";
+        position: absolute;
+        height: 110%;
+        width: 110%;
+        background-color: rgba(255, 255, 255, 0.08);
+        margin-left: -110px;
+        margin-top: -15px;
+        border-radius: 30px;
+        filter: blur(8px) opacity(1);
+        z-index: -1;
+    }
+    .option_img img{
+        height: 110px;
+        width: 110px;
+    }
+    .stone_but{
+        background: none;
+        border: none;
+        
+    }
+    .paper_but{
+        background: none;
+        border: none;
+        margin-left: 23px;
+        
+    }
+    .scissor_but{
+        background: none;
+        border: none;
+    }
+
+    .com_option_img{
+        height: 350px;
+        width: 200px;
+        margin-left: 725px;
+        margin-top: -355px;
+        background-color: rgba(255, 255, 255, 0.08);
+        text-align: center;
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        position: relative;
+    }
+    .com_option_img::before{
+        content: "";
+        position: absolute;
+        height: 110%;
+        width: 110%;
+        background-color: rgba(255, 255, 255, 0.08);
+        margin-left: -50px;
+        margin-top: -15px;
+        border-radius: 30px;
+        filter: blur(8px) opacity(1);
+    }
+    .com_option_img img{
+        height: 110px;
+        width: 110px;
+    }
+
+    .flash_msg{
+        text-align: center;
+        font-size: 20px;
+        text-shadow: 0px 1px 5px black;
+        letter-spacing: 1px;
+    }
+
+    .flash_msg{
+        color: white;
+        background: rgb(182, 127, 255);
+        width: 300px;
+        margin-left: 350px;
+        margin-top: -40px;
+        letter-spacing: 2px;
+        height: 40px;
+        text-align: center;
+        border-radius: 10px;
+        padding-top: 10px;
+    }
+</style>
+<div class="div_easy">
+    <h1>{{ user }} VS COMPUTER</h1>
+</div>
+
+<div class="pla">
+<h1>{{ user }}</h1>
+</div>
+<div class="comm">
+    <h1>COMPUTER</h1>
+</div>
+{% with messages = get_flashed_messages(with_categories=true)%}
+    {% if messages %}
+        {% for category, message in messages %}
+            <h3 class="flash_msg">{{ message }}</h3>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="option_img">
+    <form method="post">
+        <button class="stone_but" value="stone" name="choice" type="submit">
+        <img src="static/stone.jpg">
+        </button> 
+        <button class="paper_but" value="paper" name="choice" type="submit">
+            <img src="static/paper.jpg">
+        </button>
+        <button class="scissor_but" value="scissor" name="choice" type="submit">
+            <img src="static/scissor.jpg">
+        </button>
+    </form>
+</div>
+
+<div class="com_option_img">
+    <button class="stone_but" value="stone" disabled>
+        <img src="static/stone.jpg">
+    </button> 
+    <button class="paper_but" value="paper" disabled>
+        <img src="static/paper.jpg">
+    </button>
+    <button class="scissor_but" value="scissor" disabled>
+        <img src="static/scissor.jpg">
+    </button>
+</div>
+
+{% endblock %}
